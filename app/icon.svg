@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .square { fill: #d7261e }
+    .circle { fill: #2b4bd8 }
+    .leaf { fill: #2f7a4b }
+    /* Lighter on dark browser tabs, where the blue and green would sink in. */
+    @media (prefers-color-scheme: dark) {
+      .square { fill: #ee4a42 }
+      .circle { fill: #6f8bff }
+      .leaf { fill: #4fae74 }
+    }
+  </style>
+  <path class="leaf" d="M9 14A14 14 0 0 1 23 0A14 14 0 0 1 9 14Z"/>
+  <rect class="square" y="18" width="14" height="14" rx="2"/>
+  <circle class="circle" cx="25" cy="25" r="7"/>
+</svg>
