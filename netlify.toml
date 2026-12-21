@@ -1,0 +1,4 @@
+# Overrides the publish folder set in the Netlify UI, which is still the old Astro one.
+[build]
+  command = "npm run build"
+  publish = ".next"
