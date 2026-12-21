@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { LiquidGlass } from "@/components/LiquidGlass";
 import { site } from "@/content/site";
 
 type NavLink = { href: string; label: string };
@@ -64,6 +65,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
       aria-label="Main"
       style={widths}
     >
+      <LiquidGlass />
       <Link className="who" href="/">
         <span className="shapes" role="img" aria-label={`${site.name}, home`}>
           <i />

@@ -1,5 +1,7 @@
 export type Role = "square" | "leaf" | "ring";
 
+export type Social = "GitHub" | "LinkedIn" | "X";
+
 export const site = {
   name: "Pratik Kuril",
   url: "https://pratikkuril.xyz",
@@ -12,7 +14,7 @@ export const site = {
     { label: "GitHub", url: "https://github.com/kurilpratik" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/kurilpratik/" },
     { label: "X", url: "https://x.com/KurilPratik" },
-  ],
+  ] satisfies { label: Social; url: string }[],
 };
 
 export const roles: { kind: Role; label: string; line: string }[] = [
