@@ -66,6 +66,7 @@ export default async function Home() {
               <div className="job-head">
                 <a className="company" href={job.url} target="_blank" rel="noopener">
                   <span className="logo">
+                    <img className="glow" src={job.logo} alt="" />
                     <img src={job.logo} alt="" width={28} height={28} />
                   </span>
                   <h3>{job.name}</h3>

@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { BigShapes } from "./BigShapes";
+import { SocialIcon } from "./SocialIcon";
 
 export function Footer() {
   return (
@@ -12,8 +13,8 @@ export function Footer() {
           </a>
           <span className="socials">
             {site.socials.map((s) => (
-              <a key={s.label} href={s.url}>
-                {s.label}
+              <a key={s.label} href={s.url} aria-label={s.label} title={s.label}>
+                <SocialIcon name={s.label} />
               </a>
             ))}
           </span>

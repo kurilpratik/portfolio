@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
 
 const SHAPES = [
   { radius: "5px", color: "var(--color-accent)" },
@@ -15,19 +15,32 @@ const SLOTS = [
 ];
 const HEIGHTS = [138, 86, 64, 112, 52, 74, 126, 58, 96];
 
+/** Tells the button's CSS where the cursor is, so the light in the glass follows it. */
+function moveLight(event: PointerEvent<HTMLAnchorElement>) {
+  const button = event.currentTarget;
+  const { left, top } = button.getBoundingClientRect();
+  button.style.setProperty("--x", `${event.clientX - left}px`);
+  button.style.setProperty("--y", `${event.clientY - top}px`);
+}
+
 export function Hero() {
   const [shape, setShape] = useState(0);
   const [night, setNight] = useState(false);
   const [planted, setPlanted] = useState(3);
 
-  // The script in layout.tsx applies a saved theme before paint; pick it up here.
+  // The script in layout.tsx sets the theme before paint and when the system
+  // setting changes; keep the toggle in step with it.
   useEffect(() => {
-    setNight(document.documentElement.dataset.theme === "night");
+    const root = document.documentElement;
+    const sync = () => setNight(root.dataset.theme === "night");
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributeFilter: ["data-theme"] });
+    sync();
+    return () => observer.disconnect();
   }, []);
 
   function toggleNight() {
     const theme = night ? "day" : "night";
-    setNight(!night);
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem("theme", theme);
@@ -68,6 +81,9 @@ export function Hero() {
           onClick={() => setPlanted((n) => Math.min(n + 1, SLOTS.length))}
         />
       </h1>
+      <a className="hire" href="#hello" onPointerMove={moveLight}>
+        Hire Me
+      </a>
       <div className="garden" aria-hidden="true">
         {SLOTS.slice(0, planted).map((x, n) => {
           const height = HEIGHTS[n % HEIGHTS.length];

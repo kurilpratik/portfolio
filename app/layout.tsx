@@ -13,8 +13,18 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, type: "website", images: ["/me.jpg"] },
 };
 
-// Runs before paint so a saved dark theme does not flash white.
-const applyTheme = `try{if(localStorage.getItem("theme")==="night")document.documentElement.dataset.theme="night"}catch(e){}`;
+// Runs before paint so the dark theme does not flash white. A choice saved by the
+// toggle in Hero.tsx wins; otherwise the theme follows the system setting, live.
+const applyTheme = `(function () {
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    var saved;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (dark.matches ? "night" : "day");
+  }
+  apply();
+  dark.addEventListener("change", apply);
+})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
